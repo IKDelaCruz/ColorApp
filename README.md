@@ -1,3 +1,46 @@
+# ColorApp — ColorSplash Android WebView app for a kids' coloring site
+
+> **Status:** Paused · **Last commit:** 2026-03-23 · **Commits:** 5 · **Started:** 2026-03-23 · **Visibility:** Public
+> **Client / owner:** Internal (ITDC) · **Type:** Mobile app (Android)
+
+## What it is
+ColorSplash is an Android app for kids aged 6-12. It loads `color.itdcsystems.com` in a full-screen WebView, where kids pick a category and colour AI-generated drawings. The app adds download-to-gallery (images saved to `Pictures/ColorSplash/` via MediaStore), in-WebView back navigation, a loading progress bar and an adaptive icon. The repo also holds a developer specification for building an iOS version.
+
+## Status
+- **Where it stands:** The Android app is implemented in `MainActivity.kt`. The last commit, "Add iOS/Swift developer specification guide", adds `SWIFT_DEVELOPER_GUIDE.md`. All five commits are on 2026-03-23. No store release or iOS build is recorded, so it is marked Paused.
+- **Related repos:** `Color` is a separate C# repo with a similar name.
+
+## Tech stack
+- Kotlin, Jetpack Compose with Material 3, Gradle Kotlin DSL with version catalog
+- Min SDK 24, target/compile SDK 36; application id `com.itdcsystems.color`
+- `app/version.properties` is auto-incremented on `assembleDebug` and `assembleRelease`
+
+## Repository layout
+```
+app/src/main/java/com/itdcsystems/color/   MainActivity.kt (WebView, download bridge), ui/theme/
+app/src/main/res/                          icons, colors, strings, themes, backup rules
+app/src/test, app/src/androidTest/         template example tests
+SWIFT_DEVELOPER_GUIDE.md                   iOS developer specification
+README.md                                  original README (below)
+```
+
+## Run locally
+1. Prerequisites: Android Studio with Android SDK 36, JDK per `gradle/gradle-daemon-jvm.properties`.
+2. Configuration: none documented.
+3. Commands: `./gradlew assembleDebug` (bumps the version counter), or run from Android Studio.
+4. Sign-in: none; the app loads a public web page.
+
+## Deployment
+Not documented (no Play Store listing or signing setup recorded).
+
+## Key documents
+- `README.md` — original README (below)
+- `SWIFT_DEVELOPER_GUIDE.md` — iOS/Swift specification of the Android app
+
+<!-- For a repo that already had a README: everything above is the new standard summary. The original README follows unchanged below this line. -->
+---
+
+## Original README
 # ColorSplash
 
 An Android coloring app for kids ages 6-12. The app loads [color.itdcsystems.com](https://color.itdcsystems.com/) in a WebView where kids can pick a category (Animals, Dinosaurs, Vehicles, Nature, Fantasy, Space) and color AI-generated drawings.
